@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101722"><title>迷雾档案｜HK-001 蔡天凤案</title>
+<style>
+:root{--bg:#101722;--panel:#202e40;--panel2:#26374b;--gold:#e9c985;--muted:#aab8c9;--line:#40536a;--white:#f1f4f8}
+*{box-sizing:border-box}body{margin:0;background:#0b111a;color:var(--white);font:15px/1.45 system-ui,-apple-system,"Noto Sans SC",sans-serif}
+.app{width:min(100%,430px);height:100dvh;min-height:560px;margin:auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;border-inline:1px solid #29384a}
+header{padding:15px 17px 12px;background:#172333;border-bottom:1px solid var(--line);flex:none}
+.brand{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:20px}.tag{font-size:11px;color:#a9e0bd;background:#234335;padding:4px 8px;border-radius:20px}
+.sub{font-size:12px;color:var(--muted);margin-top:5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 13px;flex:none}
+.stat{background:#1d2a3a;border-radius:10px;text-align:center;padding:7px}.stat b{display:block;color:var(--gold);font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+main{padding:4px 14px 14px;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
+h2{font-size:19px;margin:10px 0;color:var(--white)}h3{font-size:15px;margin:0 0 6px}.muted{color:var(--muted);font-size:12px}
+.card{background:var(--panel);border:1px solid #2d4055;border-radius:12px;padding:13px;margin:9px 0;overflow-wrap:anywhere}
+.card p{margin:5px 0;color:#d5deea;font-size:13px}.gold{color:var(--gold)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:11px;color:var(--gold);background:#3a3025;padding:3px 7px;border-radius:20px;white-space:nowrap}
+button{border:0;border-radius:10px;padding:11px 12px;background:#334b65;color:white;font:600 13px inherit;cursor:pointer;min-height:42px;touch-action:manipulation}
+button:active{transform:scale(.98)}button.primary{background:#9c773c;color:#fff}button.done{background:#28543e}button:disabled{opacity:.45}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#172333;border-top:1px solid var(--line);flex:none}
+nav button{padding:8px 1px;min-height:42px;background:transparent;color:#b7c4d3;font-size:11px;border-radius:8px}
+nav button.active{background:#344b63;color:#fff}
+.evidence{width:100%;text-align:left;background:var(--panel);border:1px solid #304258;margin:5px 0;padding:11px}
+.evidence small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.option{display:block;width:100%;text-align:left;margin:7px 0;background:#29394c;border:1px solid #46566b;white-space:normal}
+.option.chosen{border-color:var(--gold);background:#38516b}
+textarea{width:100%;min-height:110px;background:#172333;border:1px solid #46566b;border-radius:10px;color:white;padding:11px;font:14px inherit;resize:vertical}
+.progress{height:8px;background:#40536a;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold)}
+.timeline{border-left:2px solid #52657a;margin:8px 0 8px 7px;padding-left:14px}.event{position:relative;margin:0 0 12px}.event:before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+footer{text-align:center;color:#78899d;font-size:10px;padding:5px}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><span>迷雾档案</span><span class="tag">已审结案件复核</span></div><div class="sub">HK-001 · 蔡天凤案　｜　互动试玩版</div></header>
+<section class="stats"><div class="stat"><b>10</b><span>证据档案</span></div><div class="stat"><b>10</b><span>时间节点</span></div><div class="stat"><b>6</b><span>人物档案</span></div></section>
+<main id="view"></main>
+<nav id="nav"></nav><footer>资料为公开报道整理摘要｜非官方司法卷宗</footer>
+</div>
+<script>
+const evidence=[
+["E01","圆头锤 DNA 检验","报道提及锤上检出邝港智的 DNA。","DNA接触不能单独证明使用者实施了致命行为。","控方：用于支持相关物品与被告的关联。辩方：接触来源、时间及具体行为仍须结合其他证据判断。"],
+["E02","头骨损伤与法医证供","法医证供涉及头骨损伤及死因判断。","须结合完整法医报告、伤势与其他物证。","控方：伤势与案件指控相互印证。辩方：应审视检验方法、推论范围及证据局限。"],
+["E03","电锯与骨骼切痕","报道提及化验师比较骨骼切痕与电锯测试痕迹。","工具痕迹比较不能单独确认操作者。","控方：支持相关工具与处理遗骸行为的关联。辩方：相似痕迹不等于唯一来源。"],
+["E04","闭路电视影像","相关时段的影像被用于重建人物及车辆活动。","影像只能证明可见内容，不能自动证明画面外的行为。","控方：用于建立活动轨迹。辩方：须核对时间、画面完整性及身份辨认依据。"],
+["E05","车辆与行车纪录","车辆活动及相关纪录被纳入案件时间线。","车辆出现不等于车内每个人都实施犯罪。","控方：用于串联人物与地点。辩方：须证明驾驶者、乘客及具体活动。"],
+["E06","龙尾村单位租赁","涉案单位租赁资料成为控方论证的一部分。","租赁关系本身不能证明单位内发生的具体行为。","控方：用于说明地点准备及关联。辩方：租赁行为与犯罪行为须分开判断。"],
+["E07","工具采购与物品准备","相关采购纪录被用于分析事前准备。","购买物品不必然证明购买者知道其犯罪用途。","控方：结合其他证据论证预谋。辩方：须核实购买者、用途及时间关联。"],
+["E08","邻居听到的声响","邻居提供了有关声响的听觉证供。","听觉证言不是目击证言，不能直接识别行为人。","控方：用于辅助判断相关时段情况。辩方：声音来源、辨识准确度及时间记忆均须审查。"],
+["E09","被告之间互相指证","庭审中出现不同被告对案情的不同说法。","须考虑证人的自我辩护动机及陈述是否获独立证据支持。","控方：结合其他证据评估陈述。辩方：强调可能存在推卸责任的动机。"],
+["E10","物业与关系纠纷","物业及人物关系背景被纳入案件脉络。","背景或动机不能替代对犯罪行为的证明。","控方：用于解释案件背景及可能动机。辩方：动机推论不能单独证明有罪。"]];
+const timeline=["2023-02-21｜蔡天凤失踪","2023-02-24｜案件及遗骸发现","2023年2月下旬｜警方展开拘捕行动","2025-10-28｜李瑞香另案裁决","2026-09-21｜谋杀案开审","2026-11-27｜控方结案","2026-11-30｜辩方结案","2026-12-03｜陪审团商议","2026-12-04｜三名被告谋杀罪成","2026-12-04｜相关罪名判刑"];
+const people=[["蔡天凤","案件受害者"],["邝港智","被告"],["邝球","被告"],["邝港杰","被告"],["李瑞香","另案被告"],["谭方骏","案件相关人物"]];
+const qs=[
+["锤上检出某被告 DNA，最稳妥的结论是什么？",["证明该被告实施了致命行为","证明存在 DNA 接触，仍须结合其他证据","证明受害者 DNA 一定存在"],1,"DNA接触与实施致命行为不是同一命题。"],
+["邻居听到声响的证供属于哪种证据？",["目击证言","听觉证言","直接证明行为人身份"],1,"听到声响不能等同于亲眼看见行为。"],
+["采购工具纪录可以单独证明什么？",["购买者必然知道犯罪用途","购买行为及相关交易线索","购买者必然实施犯罪"],1,"采购纪录需要与时间、用途和其他证据交叉核对。"],
+["被告互相指证时，复核重点是什么？",["只采信其中一人的说法","考虑自我辩护动机并寻找独立印证","认为所有陈述都必然真实"],1,"陈述者可能有推卸责任的动机，应核对独立证据。"],
+["案件已经有司法裁决，游戏的核心目标是什么？",["猜测谁是凶手","复核证据、论证和裁决依据","虚构新的犯罪结局"],1,"本作是已审结案件的证据复核游戏。"]];
+let page="首页",detail=-1,reviewed=new Set(),answers=[],qIndex=0,score=0,report="";
+const $=s=>document.querySelector(s);
+function nav(){ $("#nav").innerHTML=["首页","证据","时间线","人物","推理","报告"].map(x=>`<button class="${page===x?"active":""}" data-page="${x}">${x}</button>`).join("");$("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{page=b.dataset.page;detail=-1;render()})}
+function card(title,body){return `<section class="card"><h3>${title}</h3><p>${body}</p></section>`}
+function render(){
+nav();let v="";
+if(page==="首页"){v=`<h2>案件卷宗</h2><section class="card"><div class="gold" style="font-size:20px;font-weight:800">蔡天凤案</div><p>香港 · 2023年案件 · 已完成司法审理</p><p>本游戏不是猜凶手，而是以公开庭审及媒体资料为基础，重新梳理证据、证词、控辩论点与司法裁决。</p></section><h3>调查入口</h3><div class="card"><div class="row"><button data-go="证据">证据档案</button><button data-go="时间线">案件时间线</button></div><div class="row" style="margin-top:9px"><button data-go="人物">人物关系</button><button data-go="推理">推理复核</button></div></div>${card("案件结果","三名被告谋杀罪成。具体裁决及刑罚以法院正式记录为准。")}`}
+if(page==="证据"){if(detail<0){v=`<h2>证据档案</h2><p class="muted">选择一份证据，查看摘要、控辩观点与证明局限。</p>`+evidence.map((e,i)=>`<button class="evidence" data-detail="${i}"><span class="row"><b class="gold">${e[0]} · ${e[1]}</b><span class="pill">${reviewed.has(e[0])?"已复核":"待复核"}</span></span><small>点击查看详情 →</small></button>`).join("")}else{let e=evidence[detail];v=`<button data-back>← 返回证据列表</button><h2>${e[0]} · ${e[1]}</h2>${card("证据摘要",e[2])}${card("控辩观点",e[4])}${card("证明局限",e[3])}<button class="primary" id="mark">${reviewed.has(e[0])?"已标记复核":"标记为已复核"}</button>`}}
+if(page==="时间线"){v="<h2>案件时间线</h2><p class='muted'>按公开资料整理；具体庭审细节请以正式记录核对。</p><div class='timeline'>"+timeline.map(t=>`<div class="event"><section class="card"><p>${t}</p></section></div>`).join("")+"</div>"}
+if(page==="人物"){v="<h2>人物档案</h2>"+people.map((p,i)=>`<section class="card"><div class="gold muted">人物档案 0${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p></section>`).join("")}
+if(page==="推理"){if(qIndex>=qs.length){v=`<h2>推理复核完成</h2><section class="card"><div class="gold" style="font-size:28px">${score} / 100</div><p>你的证据复核测验已完成。</p></section><button id="retry" class="primary">重新挑战</button>`}else{let q=qs[qIndex];v=`<h2>证据推理</h2><p class="muted">第 ${qIndex+1} / ${qs.length} 题　·　当前得分 ${score}</p><section class="card"><h3>${q[0]}</h3>${q[1].map((o,i)=>`<button class="option ${answers[qIndex]===i?"chosen":""}" data-opt="${i}">${"ABC"[i]}. ${o}</button>`).join("")}<p id="feedback" class="muted">${answers[qIndex]!==undefined?(answers[qIndex]===q[2]?"回答正确。":"回答不正确。")+q[3]:"选择一个答案后提交。"}</p><button id="submit" class="primary" ${answers[qIndex]===undefined?"disabled":""}>${qIndex===qs.length-1?"完成测验":"提交并继续"}</button></section>`}}
+if(page==="报告"){v=`<h2>复核报告</h2><section class="card"><div class="row"><b>证据复核进度</b><b class="gold">${reviewed.size}/10</b></div><div class="progress" style="margin-top:10px"><span style="width:${reviewed.size*10}%"></span></div><p class="muted">已标记复核的证据数量</p></section><section class="card"><h3>调查员意见</h3><textarea id="report" placeholder="记录你对证据、证词及控辩论证的复核意见……">${escapeHtml(report)}</textarea><button id="copy" class="primary" style="margin-top:10px">复制复核报告</button></section>`}
+$("#view").innerHTML=v;
+$("#view").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{page=b.dataset.go;render()});
+$("#view").querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>{detail=+b.dataset.detail;render()});
+let back=$("[data-back]");if(back)back.onclick=()=>{detail=-1;render()};
+let mark=$("#mark");if(mark)mark.onclick=()=>{reviewed.add(evidence[detail][0]);render()};
+$("#view").querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{answers[qIndex]=+b.dataset.opt;render()});
+let submit=$("#submit");if(submit)submit.onclick=()=>{if(answers[qIndex]===qs[qIndex][2])score+=20;qIndex++;render()};
+let retry=$("#retry");if(retry)retry.onclick=()=>{answers=[];qIndex=0;score=0;render()};
+let ta=$("#report");if(ta)ta.oninput=()=>report=ta.value;
+let copy=$("#copy");if(copy)copy.onclick=async()=>{let txt="迷雾档案｜蔡天凤案复核报告\n已复核证据："+[...reviewed].join("、")+"\n调查员意见："+report;try{await navigator.clipboard.writeText(txt);copy.textContent="已复制！"}catch(e){copy.textContent="请长按选中报告文字复制";}};
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+render();
+</script></body></html>
